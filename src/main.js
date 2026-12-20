@@ -59,6 +59,8 @@ const levelEditor = new LevelEditor(mainApplication)
 const levelEditorCursor = new EditorCursor(mainApplication, levelEditor)
 const levelEditorController = new EditorControler(mainApplication, levelEditor, levelEditorCursor)
 // levelEditorController.init()
+//this is a hacky place to call this maybe, but has to be called at least here, no earlier
+ui.editorWriteHUD.giveKeysToKeysOverlay(levelEditorController.keys)
 levelEditor.setCursor(levelEditorCursor)
 const levelEditorSetupScreen = new LevelEditorSetupScreen(mainApplication)
 levelEditorSetupScreen.init()
@@ -75,7 +77,7 @@ player.init()
 //gib player
 level.setPlayer(player)
 
-//key events for menu navigation are in the respective state containers :o
+//key events for menu navigation are in the respective state containers/wrappers :o
 //but all core gameplay control happens in a dedicated controller class :3
 const controller = new Controller(mainApplication, level, player, hitManager)
 controller.init()
@@ -83,10 +85,11 @@ controller.init()
 //this setup function just gives the main app all the rest of the modules it needs
 mainApplication.setup(level, player, controller, hitManager, ui, titleScreen, scoreManager, surgeManager, resultsScreen, gameOverScreen, songSelectScreen, modeSelectScreen, countdownScreen, pauseScreen, levelEditor, levelEditorSetupScreen, levelEditorController)
 
-//this needed to give some generic ui components their functionality
+//this needed here to give some generic ui components their functionality
 mainApplication.ui.editorWriteHUD.giveFunctions()
 
-//createGameStates returns a state object with all the state's inited
+//createGameStates returns a state object with all the state's inited (sounds confusing
+//but just go look at that function in './gameSates.js)
 const gameStatesDictionary = createGameStates(mainApplication)
 
 mainApplication.stateMachine = new StateMachine(mainApplication, gameStatesDictionary)

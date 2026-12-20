@@ -75,10 +75,13 @@ export default class UiManager{
             this.currentEditMode = this.editModeEnums.WRITE
             this.editorSetupHUD.mainContainer.visible = false
             this.editorWriteHUD.mainContainer.visible = true
+
         }else if(this.currentEditMode === this.editModeEnums.WRITE){
             this.currentEditMode = this.editModeEnums.SETUP
             this.editorSetupHUD.mainContainer.visible = true
             this.editorWriteHUD.mainContainer.visible = false
+
+            console.log("KEY EVENTS ADDED FOR EDITOR WRITE UI o7o7o7")
         }
     }
 

@@ -118,7 +118,7 @@ export default class LevelEditor{
     //~~*+*~~//~~*+*~~//~~*+*~~//~~*+*~~//~~*+*~~//~~*+*~~//~~*+*~~//~~*+*~~//~~*+*~~//
 
 
-    //ALL THE CONTAINS HERE
+    //ALL THE CONTAINERS HERE
     this.mainContainer = new THREE.Group()
     this.mainContainer.name = 'main level container'
     //TUNNELS CONTAINER
@@ -311,7 +311,7 @@ export default class LevelEditor{
     //// 1 - sixteenth
     //// 2 - upbeat
     //// 3 - sixteenth
-    ////  -----------
+    ////  
     //// 4 - down beat
     //// ....
     //sooo loop over each beat and make 4 rings per beat

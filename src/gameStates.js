@@ -534,15 +534,19 @@ class EditorState{
 
     //mouse and key events for WRITE 
     handleEditorWriteClick = (e) => this.app.ui.editorWriteHUD.handleClick(e)
+    handleEditorWriteKeydown = (e) => this.app.ui.editorWriteHUD.handleKeydown(e)
 
     addWriteKeyEvents = () => {
         window.addEventListener('click', this.handleEditorWriteClick)
-        //reminder: all SETUP key events are handled by editor controller
+        window.addEventListener('keydown', this.handleEditorWriteKeydown)
+        //reminder: all SETUP key events are handled by editor controller except 
+        // toggle help overlay
         this.app.levelEditorController.addKeyEvents()
     }
 
     removeWriteKeyEvents = () => {
         window.removeEventListener('click', this.handleEditorWriteClick)
+        window.removeEventListener('keydown', this.handleEditorWriteKeydown)
         //remove key events from the editor controller as well
         this.app.levelEditorController.removeKeyEvents()
     }

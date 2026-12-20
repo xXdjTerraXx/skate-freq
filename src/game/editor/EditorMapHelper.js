@@ -113,6 +113,8 @@ export default class EditorMapHelper{
         return clone
     }
 
+    exportMap = (totalBeats) => JSON.stringify(this.toNoteMap(totalBeats), null, 2)
+
     reset = () => {
         //reset noteMap
         this.noteMap.patternLengthBeats = null

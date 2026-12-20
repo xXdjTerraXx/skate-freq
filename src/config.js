@@ -40,8 +40,8 @@ export const levelConfig = {
     PLAYER_Z_VALUE: .2,
     PLAYER_RING_COLOR: 0x27F542,
     PLAYER_ACCEL: 5,
-    PLAYER_STARTING_HEALTH: 1,//3000,
-    PLAYER_STARTING_UPLINK: 1,//1000,
+    PLAYER_STARTING_HEALTH: 3000,
+    PLAYER_STARTING_UPLINK: 1000,
     PLAYER_MAX_UPLINK: 1000,
     SURGE_LIMIT: 3,  //how much surge u need to overclock
     COUNTDOWN_BEATS: 4,  //how many beats the countdown is. used to offset notes
@@ -389,6 +389,16 @@ export const levelConfig = {
         },
         showBeatLabelsCheckbox:{
             position: {x: -675, y: 300, z: 0}
+        },
+        keysOverlay: {
+            overlaySize: {width: 800, height: 500},
+            fontSize: 20,
+            fontColor: COLOR_PALETTE.cyan,
+            borderColor: COLOR_PALETTE.cyan,
+            backgroundColor: COLOR_PALETTE.black,
+            opacity: 0.5,
+            verticalPadding: 10,
+            horizontalPadding: 10
         }
     },
     RENDER_ORDER: {

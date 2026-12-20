@@ -229,7 +229,10 @@ export default class Level{
     //init TAPNOTES
     this.levelMap.patterns.tapNotes.forEach(tapNoteInLevelMap => {
           const countdownOffset = 4 * this.secondsPerBeat
-          const timeInSeconds = (tapNoteInLevelMap.beat - 1) * this.secondsPerBeat + countdownOffset
+          // const timeInSeconds = (tapNoteInLevelMap.beat - 1) * this.secondsPerBeat + countdownOffset
+          const convertedBeatSpace = tapNoteInLevelMap.beat - 1
+          const timeInSeconds = convertedBeatSpace * this.secondsPerBeat
+
           const tapNote = new TapNote(
             this.app, 
             this.hitlineZPosition,

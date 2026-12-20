@@ -5,6 +5,7 @@ import BPMInput from './components/BPMInput'
 import LoadSongButton from './components/LoadSongButton'
 import BeatGridSelector from './components/BeatGridSelector'
 import GenericCheckbox from './components/GenericCheckbox'
+import KeysOverlay from './components/KeysOverlay'
 
 
 export default class EditorWriteHUD{
@@ -34,16 +35,22 @@ export default class EditorWriteHUD{
         this.beatGridSelector = new BeatGridSelector(this.app, this.mainContainer, this.clickableMeshes, this.childComponents)
         const showBeatLabelCheckboxPosition = levelConfig.EDITOR_UI_COMPONENT_SETTINGS.showBeatLabelsCheckbox.position
         this.showBeatLabelsCheckbox = new GenericCheckbox(this.app, this.mainContainer, this.clickableMeshes, this.childComponents, 'Show beat labels', false, showBeatLabelCheckboxPosition)
+        this.keysOverlay = new KeysOverlay(this.app, this.mainContainer, this.clickableMeshes, this.childComponents)
     }
 
     init = () => {
-        //init individual ui components:
+        //init individual ui components that need it:
         this.beatGridSelector.init()
+        // this.keysOverlay.init()
     }
 
     //give clickable functions to some components that need it
     giveFunctions = () => {
         this.showBeatLabelsCheckbox.giveClickFunction(this.app.levelEditor.setLabelVisibility)
+    }
+
+    giveKeysToKeysOverlay = (keys) => {
+        this.keysOverlay.giveKeysAndInit(keys)
     }
 
     handleClick = (e) => {
@@ -76,8 +83,13 @@ export default class EditorWriteHUD{
         return this.beatGridSelector.currentBeatGridSelection
     }
 
-    handleKeyDown = (e) => {
-        
+    //almost all of the keydown events are handled in the editor controller. but there is atm 
+    //one that needs to be handled here and thats displaying the help overlay thing that shows
+    //the user what all the keybinds are.
+    handleKeydown = (e) => {
+        if(e.code === "KeyH"){
+            this.keysOverlay.toggleOverlayVisibility()
+        }
     }
 
     update = (deltaTime) => {
